@@ -1,9 +1,16 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+Post.delete_all
+Client.delete_all
+
+clients = 5.times.map do |i|
+  Client.create!(name: "Client #{i + 1}", email: "client#{i + 1}@example.com")
+end
+
+17.times do |i|
+  Post.create!(
+    title: "Post ##{i + 1}",
+    body: "Body of post #{i + 1}.",
+    client: clients.sample
+  )
+end
+
+puts "Seeded #{Client.count} clients and #{Post.count} posts."

@@ -1,24 +1,10 @@
-# README
+# Test App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8.1, PostgreSQL, CRUD для `Client` и `Post`, Stimulus + importmap.
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+cp .env.example .env
+bundle install
+bin/rails db:create db:migrate db:seed
+bin/rails server
+```

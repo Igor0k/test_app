@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @client %>
+
+<h2>Posts (<%= @client.posts.size %>)</h2>
+
+<% if @client.posts.any? %>
+  <ul>
+    <% @client.posts.order(created_at: :desc).each do |post| %>
+      <li><%= link_to post.title, post %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No posts yet.</p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this client", edit_client_path(@client) %> |
+  <%= link_to "Back to clients", clients_path %>
+
+  <%= button_to "Destroy this client", @client, method: :delete %>
+</div>
